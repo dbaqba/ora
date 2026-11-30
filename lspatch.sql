@@ -1,0 +1,1 @@
+select INSTALL_ID,PATCH_ID,PATCH_UID,PATCH_TYPE,DESCRIPTION from registry$sqlpatch;
