@@ -131,3 +131,14 @@ table_name='AUD$UNIFIED'
 Audit table level standards - Table partitions
 select table_owner, high_value, table_name, tablespace_name, partition_name from dba_tab_partitions where table_name
 like 'AUD%';
+
+Actions configured in the audit policies
+set lines 200
+col POLICY_NAME for a30
+col AUDIT_OPTION for a40
+col OBJECT_SCHEMA for a30
+col OBJECT_NAME for a30
+col OBJECT_TYPE for a30
+select a.POLICY_NAME,a.AUDIT_OPTION,a.AUDIT_OPTION_TYPE,a.OBJECT_SCHEMA,a.OBJECT_NAME,a.
+OBJECT_TYPE from AUDIT_UNIFIED_ENABLED_POLICIES b,AUDIT_UNIFIED_POLICIES a where a.policy_name=b.
+policy_name;
